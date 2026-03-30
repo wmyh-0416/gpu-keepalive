@@ -1,0 +1,26 @@
+name: repo-sanity
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  sanity:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify Bash syntax
+        run: |
+          bash -n gpu_keepalive.sh
+
+      - name: Verify repository files
+        run: |
+          test -f README.md
+          test -f LICENSE
+          test -f Makefile
+          test -f gpu_keepalive.sh
+          test -f gpu_keepalive.cu
+          test -f docs/project_banner.svg

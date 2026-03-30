@@ -1,0 +1,9 @@
+.gpu_keepalive/
+__pycache__/
+*.o
+*.out
+*.err
+*.log
+*.zip
+*.bundle
+.DS_Store
